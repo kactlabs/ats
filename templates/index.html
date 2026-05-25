@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS - Application Tracking System</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <h1 class="auth-title">ATS</h1>
+      <p class="auth-subtitle">Application Tracking System</p>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Login</button>
+        <p id="login-error" class="form-error"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="reg-username" placeholder="Choose a username" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Choose a password" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Register</button>
+        <p id="register-error" class="form-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" class="main-app hidden">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <span class="topbar-title">ATS</span>
+      <div class="topbar-right">
+        <span id="topbar-username" class="topbar-user"></span>
+        <div class="theme-controls" title="Toggle light / dark mode">
+          <span class="theme-icon" id="theme-icon-sun">☀️</span>
+          <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+          <span class="theme-icon" id="theme-icon-moon">🌙</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <div class="workspace">
+
+      <!-- LEFT: Job Description -->
+      <div class="panel panel-left">
+        <div class="panel-header">
+          <span class="panel-icon">📄</span>
+          <span class="panel-title">Job Description</span>
+        </div>
+        <textarea
+          id="jd-textarea"
+          class="jd-editor"
+          placeholder="Paste or type the job description here...&#10;&#10;Include skills, responsibilities, qualifications, and any other relevant details."
+        ></textarea>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- RIGHT: Resume -->
+      <div class="panel panel-right">
+        <div class="panel-header">
+          <span class="panel-icon">📋</span>
+          <span class="panel-title">Resume</span>
+        </div>
+
+        <!-- Drop Zone -->
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDrop(event)"
+          onclick="document.getElementById('file-input').click()"
+        >
+          <div class="drop-icon">⬆</div>
+          <p class="drop-text">Drag & drop your PDF resume here</p>
+          <p class="drop-subtext">or click to browse &nbsp;·&nbsp; PDF only</p>
+          <input type="file" id="file-input" accept=".pdf" class="hidden" onchange="onFileSelect(event)" />
+        </div>
+
+        <!-- File Preview -->
+        <div id="file-preview" class="file-preview hidden">
+          <div class="file-info">
+            <span class="file-icon">📎</span>
+            <span id="file-name" class="file-name"></span>
+            <button class="btn-remove" onclick="removeFile()" title="Remove">✕</button>
+          </div>
+          <div id="pdf-preview-box" class="pdf-preview-box">Extracting text from PDF...</div>
+        </div>
+
+        <!-- Compare Button -->
+        <button id="compare-btn" class="btn-compare" onclick="runCompare()">
+          Compare
+        </button>
+
+        <!-- Compatibility Score -->
+        <div id="score-section" class="score-section hidden">
+          <div class="score-label-row">
+            <span class="score-label">Compatibility</span>
+            <span id="score-value" class="score-value">0%</span>
+          </div>
+          <div class="score-bar-track">
+            <div id="score-bar-fill" class="score-bar-fill" style="width: 0%"></div>
+          </div>
+          <p id="score-remark" class="score-remark"></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
